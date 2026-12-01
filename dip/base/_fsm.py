@@ -128,24 +128,23 @@ class Runner(dip.basis.fsm.AbstractModel):
             self.__caldir.mkdir(parents=True, exist_ok=True)
             self.__outdir.mkdir(parents=True, exist_ok=True)
             self.__log.info('inputs: %s', str(self.inputs))
+            corgihome = Path(os.path.expandvars('${HOME}/.corgidrp'))
             for svn, sv in self.inputs.items():
                 for name in self.features[svn]:
                     val = sv[name]
                     if not isinstance(val, Contaminable):
                         continue
-                    locale = (
-                        self.__caldir
-                        if isinstance(val, Calibration)
-                        else location
-                    )
+                    locale = location
+                    if isinstance(val, Calibration):
+                        if svn == 'global':
+                            (corgihome / name).mkdir(
+                                parents=True, exist_ok=True
+                            )
+                            locale = corgihome / name
+                        else:
+                            locale = self.__caldir
                     sv[name] = val.quarantine(locale)
                     self.__update(val, f'{svn}.{name}')
-            corgihome = Path(os.path.expandvars('${HOME}/.corgidrp'))
-            for k in ['calspec_data', 'user_templates']:
-                if k in do:
-                    mp = mp.from_dir(do[k])
-                    (corgihome / k).mkdir(parents=True, exist_ok=True)
-                    mp.quarantine(corgihome / k)
         except:  # noqa; 722 # pylint: disable=bare-except
             self.__log.exception('Cound not create a sanbox')
             success = False

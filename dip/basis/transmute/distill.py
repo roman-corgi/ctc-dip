@@ -226,6 +226,7 @@ def condense(vapors: {}) -> {}:
     return {'flat_keys': keys, 'nested_dicts': merged}
 
 
+# pylint: disable=too-many-branches,too-many-nested-blocks
 def mashing(grains: {pathlib.Path: pydot.Dot}) -> pydot.Dot:
     '''merge all of the dot files into one graph'''
     edges = set()
@@ -271,6 +272,9 @@ def mashing(grains: {pathlib.Path: pydot.Dot}) -> pydot.Dot:
         if not result.get_node(dst):
             LOG.error('Missing node %s', dst)
     return result
+
+
+# pylint: enable=too-many-branches,too-many-nested-blocks
 
 
 def vaporize(mash: pydot.Dot):
