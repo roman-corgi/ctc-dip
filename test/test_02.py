@@ -35,7 +35,7 @@ class BasicClerks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as workspace:
             cat = dip.clerk.impls.categorization.FrameFSM()
             cat.features = {'clerk.scan.inbound': ['frames']}
-            cat.inputs = {'clerk.scan.inbound': {'frames': []}}
+            cat.inputs = {'clerk.scan.inbound': {'frames': Manifest()}}
             cat.outputs.update(
                 dip.clerk.auto.categorization.Runnable().sv_as_dict()
             )

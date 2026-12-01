@@ -119,6 +119,8 @@ class FSM(dip.base.Orchestrator):
         return str
 
     def _collate(self, categories, manifest) -> dip.base.ProductStatus:
+        for man in self.outputs.values():
+            man.at = manifest.at
         for l1 in manifest:
             l1 = Path(l1)
             channels = []
