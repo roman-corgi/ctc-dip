@@ -201,7 +201,9 @@ class AggFSM(FSM):
                     for chan, manifest in sv.items():
                         if chan not in channels and chan != 'unk':
                             collection.update(manifest)
-        return dip.base.Manifest(sorted(collection))
+        result = dip.base.Manifest(sorted(collection))
+        result.at = visits.at
+        return result
 
     def _do_delegation(self):
         xml = self._load('categorization.xml')
