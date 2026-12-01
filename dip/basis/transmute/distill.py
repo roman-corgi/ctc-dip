@@ -7,7 +7,7 @@ import pathlib
 import pydot
 import typing
 
-from . import ALL_KEYWORDS, KEYWORDS, Kind, model
+from . import ALL_KEYWORDS, GLOBALS, KEYWORDS, Kind, model
 
 LOG = logging.getLogger(__name__)
 
@@ -324,6 +324,25 @@ def wash(dots: [pathlib.Path]) -> {pathlib.Path: pydot.Dot}:
                 nodes = list(filter(_is_enhanced, graph.get_nodes()))
                 if not nodes:
                     continue  # no keywords so not part of the DSL
+                if dot.name.startswith('ch_'):
+                    glbl = graph.get_node('__globals__')
+                    assert (
+                        glbl
+                    ), f'__globals__ is not defined for channel {dot.name}'
+                    names = (
+                        glbl[0]
+                        .get_label()
+                        .split(':')[-1]
+                        .strip()
+                        .strip('"')
+                        .split(',')
+                    )
+                    assert len(names) == len(
+                        GLOBALS
+                    ), f'number number of names {names} but expected {GLOBALS}'
+                    assert all(
+                        name.strip() in GLOBALS for name in names
+                    ), f'found names {names} but expected names {GLOBALS}'
                 result[dot] = graph
             except:  # noqa: E722 # pylint: disable=bare-except
                 LOG.exception('Cannot process %s as GraphViz file', dot.name)
