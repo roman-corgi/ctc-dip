@@ -1,5 +1,11 @@
 digraph AbsoluteFluxCalibration {
     graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
     trans_cal_absflux [label="L1\nTransmutation\nAbsFlux", shape="circle", runname="l1.transmutation_cal_absflux", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 
     l1_cal_absflux_prod [label="L1_AbsFlux products 1..b", shape="rectangle"];

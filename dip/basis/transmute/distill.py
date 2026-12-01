@@ -231,10 +231,25 @@ def mashing(grains: {pathlib.Path: pydot.Dot}) -> pydot.Dot:
     edges = set()
     result = pydot.Dot(graph_type='digraph')
     for dot, graph in grains.items():
+        glbls = graph.get_node('__globals__')
         for node in filter(_is_enhanced, graph.get_nodes()):
             if not result.get_node(node.get_name()):
                 result.add_node(node)
                 node.set('filename', dot.name)
+                matches = False
+                for typ in [Kind.ALGORITHM, Kind.ANALYZER, Kind.REGRESSION]:
+                    matches |= all(
+                        name in node.get_attributes() for name in KEYWORDS[typ]
+                    )
+                if glbls and matches:
+                    LOG.info('adding global edges for %s', node.get_name())
+                    for gname in GLOBALS:
+                        name = f'g{gname}->{node.get_name()}'
+                        if name not in edges:
+                            edges.add(name)
+                            result.add_edge(
+                                pydot.Edge(f'g{gname}', node.get_name())
+                            )
             else:
                 LOG.error(
                     'The dot file %s contains the enhanced node %s as '
@@ -324,7 +339,7 @@ def wash(dots: [pathlib.Path]) -> {pathlib.Path: pydot.Dot}:
                 nodes = list(filter(_is_enhanced, graph.get_nodes()))
                 if not nodes:
                     continue  # no keywords so not part of the DSL
-                if dot.name.startswith('ch_'):
+                if dot.name.startswith('ch_') or dot.name.startswith('cal_'):
                     glbl = graph.get_node('__globals__')
                     assert (
                         glbl

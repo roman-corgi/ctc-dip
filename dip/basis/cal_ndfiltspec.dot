@@ -1,5 +1,11 @@
 digraph NDSpecFilterCalibration {
     graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
     trans_cal_ndfiltspec [label="L1\nTransmutation\nND Filter Spec", shape="circle", runname="l1.transmutation_cal_ndfiltspec", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 
     l1_cal_ndfiltspec_nllut [label="L1_ND Spec Filter non-linear LUT 1..1", shape="cds"];
