@@ -345,9 +345,12 @@ def wash(dots: [pathlib.Path]) -> {pathlib.Path: pydot.Dot}:
                     continue  # no keywords so not part of the DSL
                 if dot.name.startswith('ch_') or dot.name.startswith('cal_'):
                     glbl = graph.get_node('__globals__')
-                    assert (
-                        glbl
-                    ), f'__globals__ is not defined for channel {dot.name}'
+                    if not glbl:
+                        LOG.error(
+                            '__globals__ is not defined for channel %s',
+                            dot.name,
+                        )
+                        continue
                     names = (
                         glbl[0]
                         .get_label()
@@ -356,12 +359,18 @@ def wash(dots: [pathlib.Path]) -> {pathlib.Path: pydot.Dot}:
                         .strip('"')
                         .split(',')
                     )
-                    assert len(names) == len(
-                        GLOBALS
-                    ), f'number number of names {names} but expected {GLOBALS}'
-                    assert all(
-                        name.strip() in GLOBALS for name in names
-                    ), f'found names {names} but expected names {GLOBALS}'
+                    if len(names) != len(GLOBALS):
+                        LOG.error(
+                            'number number of names %d but expected %d',
+                            len(names),
+                            len(GLOBALS),
+                        )
+                    if not all(name.strip() in GLOBALS for name in names):
+                        LOG.error(
+                            'found names %s but expected names %s',
+                            str(names),
+                            str(GLOBALS),
+                        )
                 result[dot] = graph
             except:  # noqa: E722 # pylint: disable=bare-except
                 LOG.exception('Cannot process %s as GraphViz file', dot.name)
