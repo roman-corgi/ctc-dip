@@ -119,6 +119,8 @@ class FSM(dip.base.Orchestrator):
         return str
 
     def _collate(self, categories, manifest) -> dip.base.ProductStatus:
+        for man in self.outputs['channel'].values():
+            man.at = manifest.at
         for l1 in manifest:
             l1 = Path(l1)
             channels = []
@@ -199,7 +201,9 @@ class AggFSM(FSM):
                     for chan, manifest in sv.items():
                         if chan not in channels and chan != 'unk':
                             collection.update(manifest)
-        return dip.base.Manifest(sorted(collection))
+        result = dip.base.Manifest(sorted(collection))
+        result.at = visits.at
+        return result
 
     def _do_delegation(self):
         xml = self._load('categorization.xml')
