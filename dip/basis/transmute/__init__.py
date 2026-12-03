@@ -76,3 +76,5 @@ ALL_KEYWORDS = {kw for keywords in KEYWORDS.values() for kw in keywords}
 
 BEGIN = '# <-------------  BELOW: auto generated code below do not edit  ------------->'  # fmt: skip
 END = '# <-------------  ABOVE: auto generated code above do not edit  ------------->'  # fmt: skip
+
+GLOBALS = ['calspec_data', 'user_templates']
