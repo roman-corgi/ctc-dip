@@ -136,11 +136,9 @@ class Runner(dip.basis.fsm.AbstractModel):
                         continue
                     locale = location
                     if isinstance(val, Calibration):
-                        if svn == 'global':
-                            (corgihome / name).mkdir(
-                                parents=True, exist_ok=True
-                            )
+                        if svn.endswith('.global'):
                             locale = corgihome / name
+                            locale.mkdir(parents=True, exist_ok=True)
                         else:
                             locale = self.__caldir
                     sv[name] = val.quarantine(locale)
