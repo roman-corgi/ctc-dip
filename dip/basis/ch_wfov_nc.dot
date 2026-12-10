@@ -51,6 +51,8 @@ l1_wfov_nc_man -> trans_wfov_nc_l1_l2a;
 l1_wfov_nc_odir -> trans_wfov_nc_l1_l2a;
 l1_wfov_nc_rec -> trans_wfov_nc_l1_l2a;
 l1_wfov_nc_nllut -> trans_wfov_nc_l1_l2a;
+l2a_wfov_nc_cti -> trans_wfov_nc_l1_l2a;
+l2a_wfov_nc_kgain -> trans_wfov_nc_l1_l2a;
 trans_wfov_nc_l1_l2a -> l2a_wfov_nc_prod [style="dashed"];
 trans_wfov_nc_l1_l2a -> l2a_wfov_nc_man;
 trans_wfov_nc_l1_l2a -> l2a_wfov_nc_log [style="dashed"];
