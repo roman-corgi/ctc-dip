@@ -124,10 +124,10 @@ class FSM(dip.base.Orchestrator):
                 LOG.error(
                     'The file %s does not exist or is not a real file', l1
                 )
-            else:
-                with fits.open(l1) as hdus:
-                    for hdu in hdus:
-                        hdr.update(hdu.header)
+                continue
+            with fits.open(l1) as hdus:
+                for hdu in hdus:
+                    hdr.update(hdu.header)
             for channelname in filter(
                 lambda s: s != 'unk', self.outputs['channel']
             ):
