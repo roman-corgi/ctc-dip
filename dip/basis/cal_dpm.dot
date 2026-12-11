@@ -1,5 +1,11 @@
 digraph DispersionModelCalibrations {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_cal_dpm_l1_l2a [label="DispersionModel\nTransmutation\nL1 to L2a basic", shape="circle", runname="l1.transmutation_cal_dpm", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 l1_cal_dpm_prod [label="L1_DispersionModel products 1..b", shape="rectangle"];
 l1_cal_dpm_man [label="L1_DispersionModel manifest 1..1", shape="ellipse"];

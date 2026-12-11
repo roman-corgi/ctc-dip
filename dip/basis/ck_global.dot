@@ -1,0 +1,24 @@
+/* why separate channels and how are they tied back together
+*
+* The magic happens from clerks.dot. It contains the same clerks but with dawgie
+* information tied to the nodes. Since they are all named the same among these
+* channlized files and clerks.dot, the dip.basis.transmute distills then
+* condenses them into a hidden monolithic concept if they have dawgie
+* information associated with them. That is the real magic.
+*/
+digraph Globals
+{
+  graph [splines="ortho", rankdir=LR];
+
+  alarm_cal [label="User requested update", shape="none"];
+  calib [label="Calibration", shape="circle"];
+
+  gcalspec_data [label="Calspec Data 1..1", shape="cds",
+                 valname="clerk.calibration.global.calspec_data",
+                 valtype="dip.base.Calibration"];
+  guser_templates [label="User Template (recipe overrides) 1..1", shape="cds",
+                   valname="clerk.calibration.global.user_templates",
+                   valtype="dip.base.Calibration"];
+  calib -> gcalspec_data;
+  calib -> guser_templates;
+}

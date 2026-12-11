@@ -1,6 +1,12 @@
 digraph Throughput {
     graph [splines="ortho", rankdir=LR];
 
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
     trans_cal_corethpt [label="L1\nTransmutation\nCoreThroughput", shape="circle", runname="l1.transmutation_cal_corethpt", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 
     agg_cal_corethpt_man [label="L1_Throughput visit manifest 1..1", shape="ellipse"];

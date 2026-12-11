@@ -1,5 +1,11 @@
 digraph Channel_eng_a_Design {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_eng_a_l1_l2a [label="Transmutation\nL1 to L2a", shape="circle", runname="l1.transmutation_eng_a", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 trans_eng_a_l2a_l2b [label="Transmutation\nL2a to L2b", shape="circle", runname="l2a.transmutation_eng_a", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 l1_eng_a_prod [label="L1_eng_a products 1..b", shape="rectangle"];

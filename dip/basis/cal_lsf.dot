@@ -1,5 +1,11 @@
 digraph LineSpreadFunctionCalibrations {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_cal_lsf_l1_l2a [label="LineSpreadFunction\nTransmutation\nL1 to L2a basic", shape="circle", runname="l1.transmutation_cal_lsf", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 l1_cal_lsf_prod [label="L1_LineSpreadFunction products 1..b", shape="rectangle"];
 l1_cal_lsf_man [label="L1_LineSpreadFunction manifest 1..1", shape="ellipse"];
