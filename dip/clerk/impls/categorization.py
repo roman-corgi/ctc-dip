@@ -24,84 +24,79 @@ LOG = logging.getLogger(__name__)
 class FSM(dip.base.Orchestrator):
     # pylint: disable=too-many-branches,too-many-return-statements
     @staticmethod
-    def _apply(commands, fn, tagname):
+    def _apply(commands, hdr, tagname, fn):
         if commands is None or not commands.orderedContent():
             return False
-        if not fn.is_file():
-            LOG.error('The file %s does not exist or is not a real file', fn)
+        if not hdr:
+            LOG.error('Headers are empty in %s', fn.name)
             return False
         result = []
-        with fits.open(fn) as hdus:
-            hdr = {}
-            for hdu in hdus:
-                hdr.update(hdu.header)
-            for cmd in commands.orderedContent():
-                command = cmd.value
-                if isinstance(command, operand_type):
-                    if command.keyword not in hdr:
-                        LOG.warning(
-                            'Keyword %s is not in the primary header of %s',
-                            command.keyword,
-                            fn.name,
-                        )
-                        return False
-                    val = hdr[command.keyword]
-                    cast = FSM._caster(val)
-                    vals = [
-                        cast(v.orderedContent()[0].value)
-                        for v in command.value_
-                    ]
-                    r = getattr(Operands, command.operator.replace('-', '_'))(
-                        val, vals
-                    )
-                    LOG.debug(
-                        'Keyword %s = "%s" and results in %s against %s',
+        for cmd in commands.orderedContent():
+            command = cmd.value
+            if isinstance(command, operand_type):
+                if command.keyword not in hdr:
+                    LOG.warning(
+                        'Keyword %s is not in the primary header of %s',
                         command.keyword,
-                        val,
-                        r,
-                        vals,
+                        fn.name,
                     )
-                    result.append(not r if command.not_ else r)
-                elif isinstance(command, logical_operator):
-                    if len(result) < 2:
+                    return False
+                val = hdr[command.keyword]
+                cast = FSM._caster(val)
+                vals = [
+                    cast(v.orderedContent()[0].value) for v in command.value_
+                ]
+                r = getattr(Operands, command.operator.replace('-', '_'))(
+                    val, vals
+                )
+                LOG.debug(
+                    'Keyword %s = "%s" and results in %s against %s',
+                    command.keyword,
+                    val,
+                    r,
+                    vals,
+                )
+                result.append(not r if command.not_ else r)
+            elif isinstance(command, logical_operator):
+                if len(result) < 2:
+                    LOG.error(
+                        'Stack underflow in %s. Requesting operation %s '
+                        'with less than two values in the stack.',
+                        tagname,
+                        str(command),
+                    )
+                    return False
+                a = result.pop()
+                b = result.pop()
+                match command.lower():
+                    case 'and':
+                        result.append(a and b)
+                    case 'nand':
+                        result.append(not (a and b))
+                    case 'nor':
+                        result.append(not (a or b))
+                    case 'or':
+                        result.append(a or b)
+                    case 'xnor':
+                        result.append(a == b)
+                    case 'xor':
+                        result.append(a != b)
+                    case _:
                         LOG.error(
-                            'Stack underflow in %s. Requesting operation %s '
-                            'with less than two values in the stack.',
-                            tagname,
+                            'do not know this logical operation %s',
                             str(command),
                         )
                         return False
-                    a = result.pop()
-                    b = result.pop()
-                    match command.lower():
-                        case 'and':
-                            result.append(a and b)
-                        case 'nand':
-                            result.append(not (a and b))
-                        case 'nor':
-                            result.append(not (a or b))
-                        case 'or':
-                            result.append(a or b)
-                        case 'xnor':
-                            result.append(a == b)
-                        case 'xor':
-                            result.append(a != b)
-                        case _:
-                            LOG.error(
-                                'do not know this logical operation %s',
-                                str(command),
-                            )
-                            return False
-                else:
-                    LOG.error('What?? RPN only has operands and operators')
-                    return False
-            if len(result) != 1:
-                LOG.error(
-                    'RPN stack %s should result in a single value but have %d',
-                    tagname,
-                    len(result),
-                )
+            else:
+                LOG.error('What?? RPN only has operands and operators')
                 return False
+        if len(result) != 1:
+            LOG.error(
+                'RPN stack %s should result in a single value but have %d',
+                tagname,
+                len(result),
+            )
+            return False
         return result[0]
 
     # pylint: enable=too-many-branches,too-many-return-statements
@@ -124,11 +119,20 @@ class FSM(dip.base.Orchestrator):
         for l1 in manifest:
             l1 = Path(l1)
             channels = []
+            hdr = {}
+            if not l1.is_file():
+                LOG.error(
+                    'The file %s does not exist or is not a real file', l1
+                )
+            else:
+                with fits.open(l1) as hdus:
+                    for hdu in hdus:
+                        hdr.update(hdu.header)
             for channelname in filter(
                 lambda s: s != 'unk', self.outputs['channel']
             ):
                 channel = get_tag(categories, channelname)
-                if FSM._apply(channel, l1, channelname):
+                if FSM._apply(channel, hdr, channelname, l1):
                     channels.append(channelname)
             if channels:
                 if len(channels) > 1:
