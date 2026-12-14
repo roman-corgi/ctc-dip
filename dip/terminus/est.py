@@ -82,7 +82,9 @@ class FSM(dip.base.Orchestrator):
             corgihome = Path(os.path.expandvars('${HOME}/.corgidrp'))
             for k in ['calspec_data', 'user_templates']:
                 if k in do:
-                    (corgihome / k).symlink_to(do['k'])
+                    mp = mp.from_dir(do[k])
+                    (corgihome / k).mkdir(parents=True, exist_ok=True)
+                    mp.quarantine(corgihome / k)
         except:  # noqa; 722 # pylint: disable=bare-except
             LOG.exception('Cound not create a sanbox')
             success = False
@@ -130,7 +132,7 @@ class FSM(dip.base.Orchestrator):
         for path in self.__outdir.rglob("*"):
             try:
                 if path.is_file() and path.stat().st_uid == os.getuid():
-                    path.chmod(0x444)
+                    path.chmod(0o444)
             except (PermissionError, FileNotFoundError):
                 LOG.exception(
                     'could not set permissions as read-only on file %s because',
