@@ -5,7 +5,7 @@
 *.rpt.txt
 *.zip
 __pycache__
-svg/
+#svg/
 notes.txt
 .coverage*
 .cache/
