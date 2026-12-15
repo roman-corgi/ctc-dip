@@ -54,6 +54,8 @@ l1_spec_pc_man -> trans_spec_pc_l1_l2a [style="dotted"];
 l1_spec_pc_odir -> trans_spec_pc_l1_l2a;
 l1_spec_pc_rec -> trans_spec_pc_l1_l2a;
 l1_spec_pc_nllut -> trans_spec_pc_l1_l2a;
+l2a_spec_pc_cti -> trans_spec_pc_l1_l2a;
+l2a_spec_pc_kgain -> trans_spec_pc_l1_l2a;
 trans_spec_pc_l1_l2a -> l2a_spec_pc_prod [style="dashed"];
 trans_spec_pc_l1_l2a -> l2a_spec_pc_man;
 trans_spec_pc_l1_l2a -> l2a_spec_pc_log [style="dashed"];

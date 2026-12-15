@@ -43,6 +43,8 @@ l1_pol_pc_man -> trans_pol_pc_l1_l2a;
 l1_pol_pc_odir -> trans_pol_pc_l1_l2a;
 l1_pol_pc_rec -> trans_pol_pc_l1_l2a;
 l1_pol_pc_nllut -> trans_pol_pc_l1_l2a;
+l2a_pol_pc_cti -> trans_pol_pc_l1_l2a;
+l2a_pol_pc_kgain -> trans_pol_pc_l1_l2a;
 trans_pol_pc_l1_l2a -> l2a_pol_pc_prod [style="dashed"];
 trans_pol_pc_l1_l2a -> l2a_pol_pc_man;
 trans_pol_pc_l1_l2a -> l2a_pol_pc_log [style="dashed"];

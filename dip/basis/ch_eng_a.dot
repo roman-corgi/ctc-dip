@@ -28,6 +28,8 @@ eng_a_cpgs -> trans_eng_a_l1_l2a;
 l1_eng_a_odir -> trans_eng_a_l1_l2a;
 l1_eng_a_rec -> trans_eng_a_l1_l2a;
 l1_eng_a_nln -> trans_eng_a_l1_l2a;
+l2a_eng_a_kgain -> trans_eng_a_l1_l2a;
+l2a_eng_a_nm -> trans_eng_a_l1_l2a;
 trans_eng_a_l1_l2a -> l2a_eng_a_prod [style="dashed"];
 trans_eng_a_l1_l2a -> l2a_eng_a_log [style="dashed"];
 trans_eng_a_l1_l2a -> l2a_eng_a_man;
