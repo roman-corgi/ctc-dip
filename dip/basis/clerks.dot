@@ -5,6 +5,7 @@
 * to be defined once. Having a monolithic graphviz file makes it an unreadable
 * eye chart. So, broke the information into each of their own channels and this
 * one to tie them together in dawgie.
+* 
 */
 digraph Clerks
 {
