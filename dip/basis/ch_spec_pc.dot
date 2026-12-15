@@ -1,5 +1,11 @@
 digraph SpectroscopyPhotonCount {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_spec_pc_l1_l2a [label="spec_pc Transmutation\nL1 to L2a", shape="circle", runname="l1.transmutation_spec_pc", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 trans_spec_pc_l2a_l2b [label="spec_pc Transmutation\nL2a to L2b", shape="circle", runname="l2a.transmutation_spec_pc", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 trans_spec_pc_l2b_l3 [label="spec_pc Transmutation\nL2b to L3", shape="circle", runname="l2b.transmutation_spec_pc", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];

@@ -1,5 +1,11 @@
 digraph AbsoluteFluxCalibration {
     graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
     trans_cal_absflux [label="L1\nTransmutation\nAbsFlux", shape="circle", runname="l1.transmutation_cal_absflux", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 
     l1_cal_absflux_prod [label="L1_AbsFlux products 1..b", shape="rectangle"];
@@ -15,7 +21,6 @@ digraph AbsoluteFluxCalibration {
     l2a_cal_absflux_emg [label="L2a_AbsFlux EM gain 1..1", shape="cds"];
     l2a_cal_absflux_kgain [label="L2_AbsFlux Kgain 1..1", shape="cds"];
     l2a_cal_absflux_log [label="L2a_AbsFlux log 1..1", shape="ellipse"];
-    calspec_cache [label="CALSPEC reference spectra tree 1..1", shape="cds"];
 
     cal_absflux_prod [label="AbsFlux products 1..1", shape="rectangle"];
     cal_absflux_log [label="AbsFlux log 1..1", shape="ellipse"];
@@ -35,7 +40,6 @@ digraph AbsoluteFluxCalibration {
     l2a_cal_absflux_mbpm -> trans_cal_absflux;
     l2a_cal_absflux_ff -> trans_cal_absflux;
     l2a_cal_absflux_emg -> trans_cal_absflux;
-    calspec_cache -> trans_cal_absflux;
 
     trans_cal_absflux -> cal_absflux_prod [style="dashed"];
     trans_cal_absflux -> cal_absflux_log [style="dashed"];

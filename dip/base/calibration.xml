@@ -2,7 +2,8 @@
   <!-- container-level .corgidrp cache subdirs; location is the external
        (mounted) source tree, replicated into ~/.corgidrp/<subdir> at runtime.
        Deployed OPS/etc/calibration.xml must set location to the real path. -->
-  <cache.calspec_data location="/tmp/dummy.txt" copy_tree="true"/>
+    <global.calspec_data location="/tmp/dummy.txt"/>
+    <global.user_templates location="/tmp/dummy.txt"/>
   <eng_a.cpgs location="/tmp/dummy.txt">
     There is only one CPGS per channel
   </eng_a.cpgs>

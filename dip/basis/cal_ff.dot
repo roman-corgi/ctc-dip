@@ -1,5 +1,11 @@
 digraph FlatFieldCalibrations {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_cal_ff_l1_l2a [label="FlatField\nTransmutation\nL1 to L2a basic", shape="circle", runname="l1.transmutation_cal_ff", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 l1_cal_ff_prod [label="L1_FlatField products 1..b", shape="rectangle"];
 agg_cal_ff_man [label="L1_FlatField visit manifest 1..1", shape="ellipse"];

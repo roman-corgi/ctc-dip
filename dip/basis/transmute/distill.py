@@ -7,7 +7,7 @@ import pathlib
 import pydot
 import typing
 
-from . import ALL_KEYWORDS, KEYWORDS, Kind, model
+from . import ALL_KEYWORDS, GLOBALS, KEYWORDS, Kind, model
 
 LOG = logging.getLogger(__name__)
 
@@ -226,15 +226,31 @@ def condense(vapors: {}) -> {}:
     return {'flat_keys': keys, 'nested_dicts': merged}
 
 
+# pylint: disable=too-many-branches,too-many-nested-blocks
 def mashing(grains: {pathlib.Path: pydot.Dot}) -> pydot.Dot:
     '''merge all of the dot files into one graph'''
     edges = set()
     result = pydot.Dot(graph_type='digraph')
     for dot, graph in grains.items():
+        glbls = graph.get_node('__globals__')
         for node in filter(_is_enhanced, graph.get_nodes()):
             if not result.get_node(node.get_name()):
                 result.add_node(node)
                 node.set('filename', dot.name)
+                matches = False
+                for typ in [Kind.ALGORITHM, Kind.ANALYZER, Kind.REGRESSION]:
+                    matches |= all(
+                        name in node.get_attributes() for name in KEYWORDS[typ]
+                    )
+                if glbls and matches:
+                    LOG.info('adding global edges for %s', node.get_name())
+                    for gname in GLOBALS:
+                        name = f'g{gname}->{node.get_name()}'
+                        if name not in edges:
+                            edges.add(name)
+                            result.add_edge(
+                                pydot.Edge(f'g{gname}', node.get_name())
+                            )
             else:
                 LOG.error(
                     'The dot file %s contains the enhanced node %s as '
@@ -256,6 +272,9 @@ def mashing(grains: {pathlib.Path: pydot.Dot}) -> pydot.Dot:
         if not result.get_node(dst):
             LOG.error('Missing node %s', dst)
     return result
+
+
+# pylint: enable=too-many-branches,too-many-nested-blocks
 
 
 def vaporize(mash: pydot.Dot):
@@ -324,6 +343,34 @@ def wash(dots: [pathlib.Path]) -> {pathlib.Path: pydot.Dot}:
                 nodes = list(filter(_is_enhanced, graph.get_nodes()))
                 if not nodes:
                     continue  # no keywords so not part of the DSL
+                if dot.name.startswith('ch_') or dot.name.startswith('cal_'):
+                    glbl = graph.get_node('__globals__')
+                    if not glbl:
+                        LOG.error(
+                            '__globals__ is not defined for channel %s',
+                            dot.name,
+                        )
+                        continue
+                    names = (
+                        glbl[0]
+                        .get_label()
+                        .split(':')[-1]
+                        .strip()
+                        .strip('"')
+                        .split(',')
+                    )
+                    if len(names) != len(GLOBALS):
+                        LOG.error(
+                            'number number of names %d but expected %d',
+                            len(names),
+                            len(GLOBALS),
+                        )
+                    if not all(name.strip() in GLOBALS for name in names):
+                        LOG.error(
+                            'found names %s but expected names %s',
+                            str(names),
+                            str(GLOBALS),
+                        )
                 result[dot] = graph
             except:  # noqa: E722 # pylint: disable=bare-except
                 LOG.exception('Cannot process %s as GraphViz file', dot.name)

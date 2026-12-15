@@ -1,5 +1,11 @@
 digraph PupilCalibrations {
 graph [splines="ortho", rankdir=LR];
+    __globals__ [
+        shape=cds, 
+        style="filled", 
+        fillcolor="#EDF2F7", 
+        label="GLOBAL SCOPE: calspec_data, user_templates"
+    ];
 trans_cal_pupil_l1_l2a [label="Pupil\nTransmutation\nL1 to L2a basic", shape="circle", runname="l1.transmutation_cal_pupil", runtype="dawgie.Algorithm", fsmtype="dip.base.Runner"];
 l1_cal_pupil_prod [label="L1_Pupil products 1..b", shape="rectangle"];
 l1_cal_pupil_man [label="L1_Pupil manifest 1..1", shape="ellipse"];
