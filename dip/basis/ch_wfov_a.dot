@@ -41,6 +41,8 @@ l1_wfov_a_man -> trans_wfov_a_l1_l2a;
 l1_wfov_a_odir -> trans_wfov_a_l1_l2a;
 l1_wfov_a_rec -> trans_wfov_a_l1_l2a;
 l1_wfov_a_nllut -> trans_wfov_a_l1_l2a;
+l2a_wfov_a_cti -> trans_wfov_a_l1_l2a;
+l2a_wfov_a_kgain -> trans_wfov_a_l1_l2a;
 trans_wfov_a_l1_l2a -> l2a_wfov_a_prod [style="dashed"];
 trans_wfov_a_l1_l2a -> l2a_wfov_a_man;
 trans_wfov_a_l1_l2a -> l2a_wfov_a_log [style="dashed"];

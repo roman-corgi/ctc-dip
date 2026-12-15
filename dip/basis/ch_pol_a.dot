@@ -42,6 +42,8 @@ l1_pol_a_man -> trans_pol_a_l1_l2a;
 l1_pol_a_odir -> trans_pol_a_l1_l2a;
 l1_pol_a_rec -> trans_pol_a_l1_l2a;
 l1_pol_a_nllut -> trans_pol_a_l1_l2a;
+l2a_pol_a_cti -> trans_pol_a_l1_l2a;
+l2a_pol_a_kgain -> trans_pol_a_l1_l2a;
 trans_pol_a_l1_l2a -> l2a_pol_a_prod [style="dashed"];
 trans_pol_a_l1_l2a -> l2a_pol_a_man;
 trans_pol_a_l1_l2a -> l2a_pol_a_log [style="dashed"];

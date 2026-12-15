@@ -42,6 +42,8 @@ l1_nfov_pc_man -> trans_nfov_pc_l1_l2a;
 l1_nfov_pc_odir -> trans_nfov_pc_l1_l2a;
 l1_nfov_pc_rec -> trans_nfov_pc_l1_l2a;
 l1_nfov_pc_nllut -> trans_nfov_pc_l1_l2a;
+l2a_nfov_pc_cti -> trans_nfov_pc_l1_l2a;
+l2a_nfov_pc_kgain -> trans_nfov_pc_l1_l2a;
 trans_nfov_pc_l1_l2a -> l2a_nfov_pc_prod [style="dashed"];
 trans_nfov_pc_l1_l2a -> l2a_nfov_pc_man;
 trans_nfov_pc_l1_l2a -> l2a_nfov_pc_log [style="dashed"];
